@@ -14,11 +14,11 @@ export default function Home() {
             className="text-5xl md:text-6xl leading-tight mb-6"
             style={{ fontFamily: "var(--font-baskerville)" }}
           >
-            See how they{" "}
-            <em className="text-[var(--accent)] not-italic">really</em> vote.
+            Explore{" "}
+            <em className="text-[var(--accent)] not-italic">parliamentary</em> votes.
           </h1>
           <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl">
-            Replace spin with verifiable records.
+            Search, compare, and analyze Bundestag voting records.
           </p>
         </div>
       </section>
@@ -143,7 +143,7 @@ export default function Home() {
                 className="text-sm font-medium"
                 style={{ fontFamily: "var(--font-baskerville)" }}
               >
-                Bundestag Truth
+                Bundestag Lens
               </span>
             </div>
             <p className="text-xs text-muted-foreground">

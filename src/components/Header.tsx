@@ -31,7 +31,7 @@ export function Header() {
               className="text-xl font-semibold tracking-tight"
               style={{ fontFamily: "var(--font-baskerville)" }}
             >
-              BUNDESTAG TRUTH
+              BUNDESTAG LENS
             </span>
           </Link>
 

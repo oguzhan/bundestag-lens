@@ -4,9 +4,9 @@ import { ChatPanel } from "@/components/ChatPanel";
 import { Header } from "@/components/Header";
 
 export const metadata: Metadata = {
-  title: "Bundestag Truth - See how they really vote",
+  title: "Bundestag Lens - Explore parliamentary voting records",
   description:
-    "Replace political journalism spin with verifiable voting records from the German Bundestag.",
+    "Explore and analyze voting records from the German Bundestag. Compare parties, track topics, and see how MPs vote.",
   keywords: ["Bundestag", "German Parliament", "voting records", "transparency"],
 };
 

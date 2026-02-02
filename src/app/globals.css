@@ -1,26 +1,208 @@
-@import "tailwindcss";
+/* Editorial typography - Libre Baskerville for headlines, Source Sans for body */
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600;700&display=swap');
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-source-sans);
+  --font-serif: var(--font-baskerville);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* Bundestag Truth - Editorial warm theme */
+  --font-baskerville: 'Libre Baskerville', Georgia, serif;
+  --font-source-sans: 'Source Sans 3', -apple-system, sans-serif;
+
+  --radius: 0.25rem;
+
+  /* Warm cream/paper background */
+  --background: #f7f5f0;
+  --foreground: #1a1a1a;
+
+  /* Cards slightly lighter */
+  --card: #ffffff;
+  --card-foreground: #1a1a1a;
+
+  --popover: #ffffff;
+  --popover-foreground: #1a1a1a;
+
+  /* Primary - German black/dark */
+  --primary: #1a1a1a;
+  --primary-foreground: #f7f5f0;
+
+  /* Secondary - warm gray */
+  --secondary: #e8e4dc;
+  --secondary-foreground: #1a1a1a;
+
+  --muted: #e8e4dc;
+  --muted-foreground: #666666;
+
+  /* Accent - German flag red/rust */
+  --accent: #c1272d;
+  --accent-foreground: #ffffff;
+
+  --destructive: #c1272d;
+
+  --border: #d4d0c8;
+  --input: #e8e4dc;
+  --ring: #c1272d;
+
+  /* Vote colors */
+  --vote-yes: #4a7c59;
+  --vote-no: #c1272d;
+  --vote-abstain: #9a9a9a;
+
+  /* German flag colors */
+  --german-black: #000000;
+  --german-red: #dd0000;
+  --german-gold: #ffcc00;
+
+  /* Chart colors */
+  --chart-1: #4a7c59;
+  --chart-2: #c1272d;
+  --chart-3: #9a9a9a;
+  --chart-4: #2563eb;
+  --chart-5: #ffcc00;
+
+  /* Chat sidebar */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1a1a1a;
+  --sidebar-primary: #1a1a1a;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f7f5f0;
+  --sidebar-accent-foreground: #1a1a1a;
+  --sidebar-border: #e8e4dc;
+  --sidebar-ring: #c1272d;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-source-sans);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-baskerville);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  /* Mono/code styling */
+  code, pre, .mono {
+    font-family: 'JetBrains Mono', 'SF Mono', monospace;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Custom vote bar component */
+.vote-bar {
+  display: flex;
+  height: 1.5rem;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.vote-bar-yes {
+  background-color: var(--vote-yes);
+}
+
+.vote-bar-abstain {
+  background-color: var(--vote-abstain);
+}
+
+.vote-bar-no {
+  background-color: var(--vote-no);
+}
+
+/* Editorial horizontal rules */
+.editorial-rule {
+  height: 2px;
+  background: linear-gradient(to right, var(--german-black) 33%, var(--german-red) 33%, var(--german-red) 66%, var(--german-gold) 66%);
+}
+
+/* Chat message animations */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chat-message {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Subtle paper texture overlay */
+.paper-texture {
+  position: relative;
+}
+
+.paper-texture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Selection color */
+::selection {
+  background-color: var(--german-gold);
+  color: var(--german-black);
 }
